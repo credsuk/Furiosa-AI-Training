@@ -11,18 +11,8 @@ print('torch :', torch.__version__, '사용 DEVICE : ', DEVICE)
 x = np.array([1,2,3,])
 y = np.array([1,2,3,])
 
-# x = torch.FloatTensor(x)
-# print(x)        # tensor([1., 2., 3.])
-# print(x.shape)  # torch.Size([3]) / 벡터 
-# print(x.size()) # torch.Size([3]) / 토치에서는 사이즈 많이 사용함
-
-# reshape 대신에 토치에서는 FloatTensor 이걸 많이 쓴다 
-# 근데 FloatTensor도 조금 옛날 방식이다 지금 방식은 tensor
 x = torch.FloatTensor(x).unsqueeze(1).to(DEVICE) # GPU에서 사용할 수 있는 데이터로 변경
 y = torch.FloatTensor(y).unsqueeze(1).to(DEVICE) # GPU에서 사용할 수 있는 데이터로 변경
-# print(x)
-# print(x.shape)  # torch.Size([3, 1])
-# print(x.size()) # torch.Size([3, 1])
 
 # 요즘은 이거 쓴다
 # tensor을 넣고 데이터 타입을 정의한다
@@ -33,9 +23,7 @@ y = torch.FloatTensor(y).unsqueeze(1).to(DEVICE) # GPU에서 사용할 수 있�
 #2. 모델 구성
 # model = Sequential()
 # model.add(Dense(1, input_dim=1)) # 아웃풋, 인풋
-# 예전에 이거를 파이토치에서는 이렇게 한다
 model = nn.Linear(1, 1).to(DEVICE) # 인풋, 아웃풋 / 토치는 반대다
-
 
 #3. 컴파일, 훈련
 # model.compile(loss='mse', optimizer='adam')
